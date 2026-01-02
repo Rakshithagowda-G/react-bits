@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+.features-section {
+  position: relative;
+  width: 100%;
+  padding: 80px 0;
+  background-color: #060010;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.features-bg-glow {
+  position: absolute;
+  width: 288px;
+  height: 288px;
+  border-radius: 50%;
+  filter: blur(160px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.features-bg-glow-right {
+  top: 0;
+  right: -33%;
+  background: rgba(59, 130, 246, 0.3);
+}
+
+.features-bg-glow-left {
+  bottom: 0;
+  left: -33%;
+  background: rgba(99, 102, 241, 0.3);
+}
+
+.features-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.features-header {
+  max-width: 448px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-badge {
+  position: relative;
+  display: inline-flex;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: transparent;
+  outline: none;
+  user-select: none;
+}
+
+.badge-spin {
+  position: absolute;
+  inset: -1000%;
+  background: conic-gradient(from 90deg at 50% 50%, #1d4ed8 0%, #a5b4fc 50%, #1d4ed8 100%);
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.badge-text {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #0a0014;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  backdrop-filter: blur(24px);
+}
+
+.features-title {
+  margin-top: 24px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: white;
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .features-title {
+    font-size: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .features-title {
+    font-size: 32px;
+  }
+}
+
+.features-description {
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.features-icon-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 32px auto -40px;
+  width: 100%;
+}
+
+.features-icon-svg {
+  width: auto;
+  height: 320px;
+  max-width: 100%;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .features-icon-svg {
+    height: 240px;
+  }
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  width: 100%;
+  padding: 20px 0;
+}
+
+@media (min-width: 768px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    padding: 40px 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding: 40px 0;
+  }
+}
+
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  background: transparent;
+  border: none;
+  transition: none;
+  border-radius: 12px;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.15), transparent 70%);
+  opacity: 0.6;
+  z-index: -1;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+.feature-card:hover {
+  background: transparent;
+  transform: translateY(-4px);
+  box-shadow: none;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+.feature-icon .icon {
+  width: 32px;
+  height: 32px;
+  color: white;
+}
+
+.feature-card .feature-title {
+  font-size: 18px !important;
+  font-weight: 500;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: white;
+  line-height: 1.5;
+}
+
+.feature-title {
+  font-size: 18px !important;
+  font-weight: 500;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: white;
+  line-height: 1.5;
+}
+
+.feature-info {
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 8px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
